@@ -20,4 +20,12 @@ public class AssetManager {
     }
     return null;
   }
+    public boolean removeAsset(String name) {
+    Asset a = findAsset(name);
+    if (a != null) {
+      assets.remove(a);
+      return true;
+    }
+    return false;
+  }
 }
