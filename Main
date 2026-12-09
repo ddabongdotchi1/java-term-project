@@ -1,0 +1,20 @@
+public class Main {
+    public static void main(String[] args) {
+        User user = new User("이원준");
+        Asset laptop = new Asset("노트북");
+        Asset tablet = new Asset("태블릿");
+        AssetManager manager = new AssetManager();
+
+        manager.assign(laptop, user);
+        System.out.println("----");
+        manager.assign(laptop, user);
+        System.out.println("----");
+        manager.withdraw(tablet, user);
+        System.out.println("----");
+        manager.withdraw(laptop, user);
+        System.out.println("----");
+
+        laptop.print();
+        user.print();
+    }
+}
