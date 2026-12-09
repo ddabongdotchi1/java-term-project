@@ -59,4 +59,25 @@ public class AssetManager {
       System.out.println("저장 실패");
     }
   }
+    public boolean loadAssets() {
+    try {
+      BufferedReader br = new BufferedReader(new FileReader("assets.txt"));
+      String line;
+      while ((line = br.readLine()) != null) {
+        String[] parts = line.split(",");
+        Asset a = new Asset(parts[0]);
+        if (parts[1].equals("true")) {
+          a.assign();
+        }
+        assets.add(a);
+      }
+      br.close();
+      System.out.println("불러오기 완료");
+      return true;
+    } catch (IOException e) {
+      System.out.println("저장된 파일이 없습니다");
+      return false;
+    }
+  }
+  
 }
