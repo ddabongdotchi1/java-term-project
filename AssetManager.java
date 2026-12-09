@@ -9,4 +9,7 @@ public class AssetManager {
   public void addUser(User user) {
   users.add(user);
 }
+  public void printAssets() {for (Asset a : assets) { a.print(); 
+    }
+  }
 }
