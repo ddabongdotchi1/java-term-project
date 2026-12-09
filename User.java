@@ -14,6 +14,9 @@ public class User {
   public boolean canReceive(){
 return assetCount < 3;
 }
+    public String getName() {
+    return name;
+  }
   public void print() {
     System.out.println("사용자 이름: " + name + ", 보유 자산 수: " + assetCount);
   }
