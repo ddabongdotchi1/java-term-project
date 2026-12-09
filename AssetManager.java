@@ -12,4 +12,12 @@ public class AssetManager {
   public void printAssets() {for (Asset a : assets) { a.print(); 
     }
   }
+    public Asset findAsset(String name) {
+    for (Asset a : assets) {
+      if (a.getName().equals(name)) {
+        return a;
+      }
+    }
+    return null;
+  }
 }
