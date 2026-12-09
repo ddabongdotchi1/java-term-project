@@ -3,4 +3,10 @@ import java.util.ArrayList;
 public class AssetManager {
   private ArrayList<Asset> assets = new ArrayList<>();
   private ArrayList<User> users = new ArrayList<>();
+  public void addAsset(Asset asset) {
+    assets.add(asset);
+}
+  public void addUser(User user) {
+  users.add(user);
+}
 }
