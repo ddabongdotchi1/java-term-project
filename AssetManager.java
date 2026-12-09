@@ -28,4 +28,22 @@ public class AssetManager {
     }
     return false;
   }
+    public User findUser(String name) {
+    for (User u : users) {
+      if (u.getName().equals(name)) {
+        return u;
+      }
+    }
+    return null;
+  }
+
+  public boolean assignAsset(String assetName, String userName) {
+    Asset a = findAsset(assetName);
+    User u = findUser(userName);
+    if (a == null || u == null) return false;
+    if (a.isAssigned() || !u.canReceive()) return false;
+    a.assign();
+    u.receive();
+    return true;
+  }
 }
