@@ -8,7 +8,9 @@ public class Main {
     manager.addAsset(monitor);
 
     manager.addUser(new User("이원준"));
-
+    
+    manager.assignAsset("노트북", "이원준");
+    manager.addUser(new User("홍길동"));
     manager.printAssets();
   }
 }
