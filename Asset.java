@@ -14,7 +14,6 @@ public class Asset {
   public boolean isAssigned() {
   return isAssigned;
 }
-  Asset.java를 열고 print() 위에 추가해요.
 public String getName() {
 return name;
 }
