@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.io.*;
 
 public class AssetManager {
   private ArrayList<Asset> assets = new ArrayList<>();
@@ -45,5 +46,17 @@ public class AssetManager {
     a.assign();
     u.receive();
     return true;
+  }
+    public void saveAssets() {
+    try {
+      PrintWriter pw = new PrintWriter(new FileWriter("assets.txt"));
+      for (Asset a : assets) {
+        pw.println(a.getName() + "," + a.isAssigned());
+      }
+      pw.close();
+      System.out.println("저장 완료");
+    } catch (IOException e) {
+      System.out.println("저장 실패");
+    }
   }
 }
